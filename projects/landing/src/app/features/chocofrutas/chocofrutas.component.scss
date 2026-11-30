@@ -1,0 +1,207 @@
+@use 'mixins' as m;
+
+/* ------------------------------------------------- presentaciones --
+   Dos columnas en escritorio y una sola en movil, con la foto arriba:
+   lo primero que se ve es el producto, no la lista de precios. */
+.presentaciones {
+  @include m.seccion;
+}
+
+.marco { @include m.contenedor; }
+
+.columnas {
+  display: grid;
+  gap: var(--lc-e-7);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+
+  @media (width >= 62rem) {
+    gap: var(--lc-e-8);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+/* Los recortes van sobre el tono hondo, que es el mismo hueco detras de
+   la fotografia en la app: el producto se hunde y la pagina respira. */
+.muestra {
+  padding: var(--lc-e-6) var(--lc-e-5) var(--lc-e-5);
+  background: var(--lc-fondo-alt);
+  border: 1px solid var(--lc-linea-tenue);
+
+  @media (width >= 62rem) { position: sticky; top: calc(var(--lc-alto-barra) + var(--lc-e-5)); }
+}
+
+.recortes {
+  display: grid;
+  gap: var(--lc-e-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* La del medio un poco mas grande: tres del mismo tamano en fila se leen
+     como un muestrario de catalogo, no como una foto. */
+  li:nth-child(2) { transform: scale(1.14); transform-origin: bottom center; }
+}
+
+.muestra .pie {
+  margin-block-start: var(--lc-e-6);
+  padding-block-start: var(--lc-e-4);
+  border-block-start: 1px solid var(--lc-linea-tenue);
+
+  strong {
+    display: block;
+    font-family: var(--lc-serif);
+    font-size: var(--lc-t-sub);
+    font-weight: 400;
+    color: var(--lc-texto);
+  }
+
+  span {
+    display: block;
+    margin-block-start: var(--lc-e-1);
+    color: var(--lc-texto-tenue);
+    font-size: var(--lc-t-chico);
+  }
+}
+
+.texto {
+  .kicker {
+    margin-bottom: var(--lc-e-3);
+    color: var(--lc-acento-flor);
+
+    @include m.kicker;
+  }
+
+  h2 {
+    margin-bottom: var(--lc-e-4);
+    font-weight: 400;
+
+    @include m.display(var(--lc-t-titulo));
+  }
+
+  .entrada {
+    max-width: var(--lc-ancho-texto);
+    margin-bottom: var(--lc-e-6);
+
+    @include m.cuerpo;
+  }
+}
+
+/* Cada presentacion es una fila con su precio a la derecha, que es como se
+   lee una lista de precios: el ojo baja por la columna de numeros. */
+.opciones li {
+  padding-block: var(--lc-e-5);
+  border-block-start: 1px solid var(--lc-linea-tenue);
+
+  &:last-child { border-block-end: 1px solid var(--lc-linea-tenue); }
+}
+
+.encabezado {
+  display: flex;
+  gap: var(--lc-e-4);
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--lc-e-2);
+
+  h3 {
+    font-family: var(--lc-serif);
+    font-size: var(--lc-t-sub);
+    font-weight: 400;
+    line-height: var(--lc-alto-titulo);
+    color: var(--lc-texto);
+  }
+
+  .precio {
+    flex: none;
+    color: var(--lc-acento-flor);
+    font-variant-numeric: tabular-nums;
+
+    @include m.kicker;
+  }
+}
+
+.opciones .detalle { @include m.cuerpo(var(--lc-t-chico)); }
+
+.nota {
+  margin-block-start: var(--lc-e-5);
+  color: var(--lc-texto-tenue);
+  font-size: var(--lc-t-chico);
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------- los tres pasos --
+   Mismas tarjetas cuadradas del resto del sitio. */
+.pasos {
+  background: var(--lc-fondo-alt);
+  border-block-start: 1px solid var(--lc-linea);
+
+  @include m.seccion;
+}
+
+.intro {
+  max-width: var(--lc-ancho-texto);
+  margin-bottom: var(--lc-e-7);
+
+  .kicker {
+    margin-bottom: var(--lc-e-3);
+    color: var(--lc-acento-flor);
+
+    @include m.kicker;
+  }
+
+  h2 {
+    margin-bottom: var(--lc-e-4);
+    font-weight: 400;
+
+    @include m.display(var(--lc-t-titulo));
+  }
+
+  .entrada { @include m.cuerpo; }
+}
+
+.lista {
+  display: grid;
+  gap: var(--lc-e-5);
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 48rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  li {
+    padding: var(--lc-e-6) var(--lc-e-5);
+    background: var(--lc-hueso);
+    border: 1px solid var(--lc-linea-tenue);
+  }
+
+  .orden {
+    margin-bottom: var(--lc-e-4);
+    color: var(--lc-acento-flor);
+    font-family: var(--lc-serif);
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  h3 {
+    margin-bottom: var(--lc-e-3);
+    font-family: var(--lc-serif);
+    font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem);
+    font-weight: 400;
+    color: var(--lc-texto);
+  }
+
+  .detalle { @include m.cuerpo(var(--lc-t-chico)); }
+}
+
+/* El ultimo en tinta: es el unico paso que cuesta aparte. */
+.lista li.destacado {
+  background: var(--lc-tinta);
+  border-color: var(--lc-tinta);
+
+  .orden { color: var(--lc-sobre-foto-tenue); }
+  h3 { color: var(--lc-sobre-foto); }
+  .detalle { color: var(--lc-sobre-foto-suave); }
+}

@@ -31,6 +31,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'chocofrutas',
+    loadComponent: () =>
+      import('./features/chocofrutas/chocofrutas.component').then(
+        (m) => m.ChocofrutasComponent,
+      ),
+  },
+  {
     path: 'nosotros',
     loadComponent: () =>
       import('./features/nosotros/nosotros.component').then(

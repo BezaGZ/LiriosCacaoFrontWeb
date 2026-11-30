@@ -21,6 +21,15 @@
     <priority>0.95</priority>
   </url>
 
+  <!-- Nueva: hasta ahora no habia ninguna pagina cuyo tema fueran las
+       chocofrutas, y es de lo que mas se busca en Chiquimula. -->
+  <url>
+    <loc>https://www.liriosycacao.com/chocofrutas</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
   <url>
     <loc>https://www.liriosycacao.com/servicios</loc>
     <lastmod>2026-11-19</lastmod>

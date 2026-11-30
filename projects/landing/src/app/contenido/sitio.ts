@@ -74,6 +74,7 @@ export const NAVEGACION: readonly Enlace[] = [
   { texto: 'Inicio', ruta: '/' },
   { texto: 'Servicios', ruta: '/servicios' },
   { texto: 'Floristería', ruta: '/floristeria' },
+  { texto: 'Chocofrutas', ruta: '/chocofrutas' },
   { texto: 'Jardín', ruta: '/jardin' },
   { texto: 'Nosotros', ruta: '/nosotros' },
 ];
@@ -305,6 +306,7 @@ export const PIE = {
    */
   enlaces: [
     { texto: 'Floristería', ruta: '/floristeria' },
+    { texto: 'Chocofrutas', ruta: '/chocofrutas' },
     { texto: 'Eventos', ruta: '/servicios' },
     { texto: 'Jardín', ruta: '/jardin' },
     { texto: 'Nosotros', ruta: '/nosotros' },
@@ -312,6 +314,135 @@ export const PIE = {
   creditoTexto: 'Hecho por',
   creditoMarca: 'Kaxbe',
   creditoRuta: 'https://www.kaxbe.com',
+} as const;
+
+/**
+ * La pagina de chocofrutas.
+ *
+ * Existe por una razon concreta: hasta ahora la palabra "chocofrutas" solo
+ * aparecia como el tercer elemento de una enumeracion en la portada, asi que
+ * no habia nada que posicionar para quien la busca. Esta pagina es la unica
+ * del sitio cuyo tema es eso.
+ *
+ * El catalogo con carrito vive en la app, no aqui: esta pagina explica como
+ * se arma y cuanto cuesta, y manda a pedir. Duplicar el catalogo en dos
+ * lados es duplicar el trabajo de mantenerlo.
+ */
+export const CHOCOFRUTAS = {
+  kicker: 'Chocofrutas y helados',
+  titulo: 'Fruta fresca, bañada el mismo día',
+  miga: 'Chocofrutas',
+  foto: {
+    src: 'assets/fotos/pastel-fresas-chocolate.jpg',
+    alt: 'Pastel de fresas cubiertas de chocolate, decorado con hojuelas doradas',
+    enfoque: 'center 45%',
+  },
+
+  /** Las cuatro preguntas que alguien hace antes de escribir. */
+  datos: [
+    { icono: 'precio', titulo: 'Q10 cada una', detalle: 'Con el chocolate que elija' },
+    { icono: 'calendario', titulo: 'Del día', detalle: 'Se bañan el mismo día' },
+    { icono: 'entrega', titulo: 'A domicilio', detalle: 'Q7 dentro de Chiquimula' },
+    { icono: 'pago', titulo: 'Efectivo o tarjeta', detalle: 'Las dos formas de pago' },
+  ],
+
+  presentaciones: {
+    kicker: 'Cómo se piden',
+    titulo: 'Desde una sola hasta el paquete de una fiesta',
+    entrada:
+      'Todas llevan la misma fruta y el mismo chocolate. Lo que cambia es ' +
+      'cuántas van y cómo se entregan.',
+    /**
+     * Las fotos son los recortes del catalogo de la app, sobre el fondo de la
+     * pagina: son las unicas fotografias reales de producto que existen, y
+     * puestas asi dicen la verdad de lo que llega.
+     */
+    fotos: [
+      { src: 'assets/fotos/chocofresa.webp', alt: 'Chocofresa: tres fresas bañadas en chocolate, en palito' },
+      { src: 'assets/fotos/chocopina.webp', alt: 'Chocopiña: trozos de piña bañados en chocolate, en palito' },
+      { src: 'assets/fotos/chocobanano.webp', alt: 'Chocobanano entero bañado en chocolate, en palito' },
+    ],
+    opciones: [
+      {
+        nombre: 'Una chocofruta',
+        precio: 'Q10',
+        texto:
+          'Nueve frutas a elegir. El chocolate va incluido y el primer ' +
+          'topping también.',
+      },
+      {
+        nombre: 'Caja de 4',
+        precio: 'Q40',
+        texto: 'Cuatro a elegir, para un detalle o para compartir.',
+      },
+      {
+        nombre: 'Paquete de 8',
+        precio: 'Q80',
+        texto: 'Ocho a elegir, con el empaque premium de regalo.',
+      },
+      {
+        nombre: 'Paquetes para fiesta',
+        precio: 'Desde Q150',
+        texto:
+          'Desde 15 y la siguiente va gratis. Para 25 y 50 hay paquete ' +
+          'propio, con más unidades de regalo.',
+      },
+    ],
+    nota:
+      'También hay doce paletas artesanales a Q10. La paleta sale sin bañar, ' +
+      'y agregarle chocolate o cada topping cuesta Q2.',
+  },
+
+  pasos: {
+    kicker: 'A su gusto',
+    titulo: 'Arme su chocofruta en tres pasos',
+    entrada:
+      'Se arma en la app y se recoge o se recibe el mismo día. Esto es todo ' +
+      'lo que hay que elegir.',
+    lista: [
+      {
+        titulo: 'Elija la fruta',
+        texto:
+          'Manzana, fresa, piña, melón, melocotón, banano, sandía, uva, o ' +
+          'el mix con varias.',
+      },
+      {
+        titulo: 'Elija el chocolate',
+        texto:
+          'Tradicional, blanco, guinda, chicle o caramelo. Cualquiera entra ' +
+          'en los Q10; un segundo baño suma Q2.',
+      },
+      {
+        titulo: 'Sume los toppings',
+        texto:
+          'Oreo, chispitas, manía, chocokrispy, coco, angelitos, kit kat, ' +
+          'frootloops o líneas de chocolate. El primero va incluido y cada ' +
+          'uno más suma Q2.',
+      },
+    ],
+  },
+
+  cierre: {
+    kicker: 'Pedidos del día',
+    titulo: '¿Antojo de chocofrutas hoy en Chiquimula?',
+    parrafos: [
+      'El catálogo con precios y carrito está en la app: arme el pedido y ' +
+        'nos llega por WhatsApp.',
+      'Para cajas de un evento o una mesa de postres, escríbanos directo y ' +
+        'lo cotizamos aparte.',
+    ],
+    boton: 'Pedir en la app',
+  },
+
+  seo: {
+    titulo:
+      'Chocofrutas en Chiquimula — chocofresas, chocobananos y más | ' +
+      'Lirios y Cacao',
+    descripcion:
+      'Chocofrutas artesanales en Chiquimula a Q10 con el chocolate ' +
+      'incluido: chocofresa, chocobanano, chocopiña, chocosandía y más. ' +
+      'Cajas, paquetes para fiesta y entrega a domicilio.',
+  },
 } as const;
 
 export const SERVICIOS = {

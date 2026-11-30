@@ -1,0 +1,93 @@
+<lc-portada-pagina
+  [kicker]="c.kicker"
+  [titulo]="c.titulo"
+  [foto]="c.foto"
+  [miga]="c.miga" />
+
+<!-- Pegada a la portada: son las dudas que alguien trae encima al llegar. -->
+<lc-tira-datos [datos]="c.datos" etiqueta="Precio, entrega y pago" />
+
+<!-- ------------------------------------------- las presentaciones --
+     Foto a la izquierda y la lista de precios a la derecha. La foto no
+     cambia al tocar cada fila, como en el boceto: para eso harian falta
+     cuatro fotografias de las presentaciones y solo existen los recortes
+     de producto del catalogo. Mejor tres recortes de verdad que cuatro
+     fotos inventadas. -->
+<section class="presentaciones" aria-labelledby="lc-presentaciones">
+  <div class="marco">
+    <div class="columnas">
+
+      <div class="muestra" [lcRevelar]="0">
+        <ul class="recortes">
+          @for (f of c.presentaciones.fotos; track f.src) {
+            <li>
+              <img
+                lcFoto
+                [ngSrc]="f.src"
+                [alt]="f.alt"
+                width="720"
+                height="720"
+                sizes="(min-width: 62rem) 12vw, 28vw">
+            </li>
+          }
+        </ul>
+        <p class="pie">
+          <strong>Q10</strong>
+          <span>cada una, con el chocolate incluido</span>
+        </p>
+      </div>
+
+      <div class="texto">
+        <p class="kicker">{{ c.presentaciones.kicker }}</p>
+        <h2 id="lc-presentaciones">{{ c.presentaciones.titulo }}</h2>
+        <p class="entrada">{{ c.presentaciones.entrada }}</p>
+
+        <ul class="opciones">
+          @for (o of c.presentaciones.opciones; track o.nombre) {
+            <li [lcRevelar]="$index * 70">
+              <div class="encabezado">
+                <h3>{{ o.nombre }}</h3>
+                <p class="precio">{{ o.precio }}</p>
+              </div>
+              <p class="detalle">{{ o.texto }}</p>
+            </li>
+          }
+        </ul>
+
+        <p class="nota">{{ c.presentaciones.nota }}</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------- los tres pasos --
+     El tercero va en tinta porque es el unico que cuesta aparte: que se
+     vea distinto es parte de decirlo. -->
+<section class="pasos" aria-labelledby="lc-pasos">
+  <div class="marco">
+    <header class="intro">
+      <p class="kicker">{{ c.pasos.kicker }}</p>
+      <h2 id="lc-pasos">{{ c.pasos.titulo }}</h2>
+      <p class="entrada">{{ c.pasos.entrada }}</p>
+    </header>
+
+    <ol class="lista">
+      @for (paso of c.pasos.lista; track paso.titulo; let i = $index) {
+        <li [class.destacado]="i === c.pasos.lista.length - 1" [lcRevelar]="i * 80">
+          <p class="orden">{{ i + 1 }}</p>
+          <h3>{{ paso.titulo }}</h3>
+          <p class="detalle">{{ paso.texto }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<lc-cierre
+  acento="flor"
+  [kicker]="c.cierre.kicker"
+  [titulo]="c.cierre.titulo"
+  [parrafos]="c.cierre.parrafos"
+  [boton]="c.cierre.boton"
+  [enlace]="app" />
