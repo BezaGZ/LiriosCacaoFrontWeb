@@ -45,8 +45,11 @@ export const NEGOCIO = {
    * Facebook y este sitio son el mismo negocio y no tres cosas parecidas.
    */
   redes: {
-    instagram: 'https://www.instagram.com/lirios_ycacao',
-    facebook: '',
+    // OJO: no es 'lirios_ycacao'. Ese usuario, que es el que tenia el pie
+    // del sitio y el que la pagina de Facebook sigue enlazando, no existe
+    // en Instagram: el enlace caia en "Profile no esta disponible".
+    instagram: 'https://www.instagram.com/liriosycacao',
+    facebook: 'https://www.facebook.com/Liriosycacao',
   },
   /**
    * El jardin NO esta en la sede: son dos direcciones distintas, a unos dos
@@ -85,8 +88,11 @@ export const NAVEGACION: readonly Enlace[] = [
  */
 export const REDES: readonly Enlace[] = [
   { texto: 'WhatsApp', ruta: `https://wa.me/${NEGOCIO.whatsapp}`, externo: true },
-  { texto: 'Instagram', ruta: 'https://www.instagram.com/lirios_ycacao/', externo: true },
-  { texto: 'Facebook', ruta: 'https://www.facebook.com/Liriosycacao', externo: true },
+  // Salen de NEGOCIO.redes y no escritas aqui: el pie y los datos
+  // estructurados tienen que apuntar al mismo lado, y escribirlas dos veces
+  // fue justamente lo que dejo el enlace de Instagram roto en el pie.
+  { texto: 'Instagram', ruta: NEGOCIO.redes.instagram, externo: true },
+  { texto: 'Facebook', ruta: NEGOCIO.redes.facebook, externo: true },
 ];
 
 export const PORTADA = {
