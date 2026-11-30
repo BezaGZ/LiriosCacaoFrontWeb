@@ -384,7 +384,7 @@ export const SERVICIOS = {
       },
     },
     {
-      titulo: 'Nuestro jardín',
+      titulo: 'El Jardín Los Cerezos',
       texto: 'Techado y grama, hasta 150 personas',
       ruta: '/jardin',
       foto: {
@@ -518,8 +518,12 @@ export const JARDIN = {
     },
   },
 
-  kicker: 'El jardín',
-  titulo: 'Un jardín propio en Chiquimula',
+  // El lugar se nombra: "nuestro jardin" no lo busca nadie y "El Jardin Los
+  // Cerezos" si, y ademas es el nombre con el que ya existe en Maps, asi que
+  // la pagina y la ficha dicen lo mismo. El "en Chiquimula" que pierde el
+  // titulo lo recupera el kicker, que va justo encima.
+  kicker: 'Nuestro jardín en Chiquimula',
+  titulo: 'El Jardín Los Cerezos',
   miga: 'Jardín',
   foto: {
     src: 'assets/fotos/jardin-patio-techado.jpg',
@@ -702,7 +706,9 @@ export const JARDIN = {
     boton: 'Consultar por WhatsApp',
   },
   seo: {
-    titulo: 'Jardín para eventos en Chiquimula | Lirios y Cacao',
+    titulo:
+      'El Jardín Los Cerezos — Jardín para eventos en Chiquimula | ' +
+      'Lirios y Cacao',
     descripcion:
       'Jardín propio en Chiquimula para hasta 150 personas, con dos áreas ' +
       'techadas, mobiliario, cocina equipada y baños incluidos en el alquiler.',
