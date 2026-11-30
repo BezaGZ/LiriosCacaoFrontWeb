@@ -438,7 +438,7 @@ export const AJUSTES: readonly Ajuste[] = [
   { clave: 'locale', valor: 'es-GT' },
   { clave: 'zona_entrega', valor: 'Chiquimula' },
   { clave: 'whatsapp', valor: '50245827110' },
-  { clave: 'envio_domicilio', valor: '7' },
+  { clave: 'envio_domicilio', valor: '5' },
   { clave: 'vaso_bebida', valor: '16 oz' },
 ];
 

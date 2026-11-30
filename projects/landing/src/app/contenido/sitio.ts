@@ -342,7 +342,7 @@ export const CHOCOFRUTAS = {
   datos: [
     { icono: 'precio', titulo: 'Q10 cada una', detalle: 'Con el chocolate que elija' },
     { icono: 'calendario', titulo: 'Del día', detalle: 'Se bañan el mismo día' },
-    { icono: 'entrega', titulo: 'A domicilio', detalle: 'Q7 dentro de Chiquimula' },
+    { icono: 'entrega', titulo: 'A domicilio', detalle: 'Q5 dentro de Chiquimula' },
     { icono: 'pago', titulo: 'Efectivo o tarjeta', detalle: 'Las dos formas de pago' },
   ],
 
